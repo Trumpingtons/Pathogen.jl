@@ -2,8 +2,8 @@ function _population(pop::Population, ids)
   x = Float64[]
   y = Float64[]
   for i in ids
-    push!(x, pop.risks[i, :x])
-    push!(y, pop.risks[i, :y])
+    push!(x, _risk_column(pop, :x)[i])
+    push!(y, _risk_column(pop, :y)[i])
   end
   return x, y
 end
@@ -36,8 +36,8 @@ end
   xguide --> ""
   yguide --> ""
   legend --> :none
-  xlims --> extrema(pop.risks[!, :x]) .+ (sum(extrema(pop.risks[!, :x]).*(-1,1)) .* (-0.05, 0.05))
-  ylims --> extrema(pop.risks[!, :y]) .+ (sum(extrema(pop.risks[!, :y]).*(-1,1)) .* (-0.05, 0.05))
+  xlims --> extrema(_risk_column(pop, :x)) .+ (sum(extrema(_risk_column(pop, :x)).*(-1,1)) .* (-0.05, 0.05))
+  ylims --> extrema(_risk_column(pop, :y)) .+ (sum(extrema(_risk_column(pop, :y)).*(-1,1)) .* (-0.05, 0.05))
   aspect_ratio := :equal
   seriestype := :scatter
   markerstrokecolor --> :black
@@ -56,8 +56,8 @@ end
   xguide --> ""
   yguide --> ""
   legend --> :topright
-  xlims --> extrema(pop.risks[!, :x]) .+ (sum(extrema(pop.risks[!, :x]).*(-1,1)) .* (-0.05, 0.05))
-  ylims --> extrema(pop.risks[!, :y]) .+ (sum(extrema(pop.risks[!, :y]).*(-1,1)) .* (-0.05, 0.05))
+  xlims --> extrema(_risk_column(pop, :x)) .+ (sum(extrema(_risk_column(pop, :x)).*(-1,1)) .* (-0.05, 0.05))
+  ylims --> extrema(_risk_column(pop, :y)) .+ (sum(extrema(_risk_column(pop, :y)).*(-1,1)) .* (-0.05, 0.05))
   aspect_ratio := :equal
   markerstrokecolor --> :black
   markersize --> 2.75

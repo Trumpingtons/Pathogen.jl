@@ -43,3 +43,19 @@ specialized_infectivity(rf, rp, pop, i, j) = rf.infectivity(rp.infectivity, pop,
   sim = Simulation(pop, [State_I, State_S], rf, parameter_free)
   @test sim.event_rates.infection == [0.0, 1.0]
 end
+
+@testset "Risk factors in any Tables.jl table" begin
+  distances = [0.0 3.0; 3.0 0.0]
+  frame = Population(DataFrame(x=[1.0, 2.0], y=[3.0, 4.0]), distances)
+  columns = Population((x=[1.0, 2.0], y=[3.0, 4.0]), distances)
+  @test all(isconcretetype, fieldtypes(typeof(columns)))
+  @test (Pathogen.individuals(frame), Pathogen.individuals(columns)) == (2, 2)
+  @test Pathogen._risk_column(columns, :y) == Pathogen._risk_column(frame, :y) == [3.0, 4.0]
+  @test Pathogen._population(columns, 1:2) == Pathogen._population(frame, 1:2) == ([1.0, 2.0], [3.0, 4.0])
+  susceptibility(params, pop, i) = params[1] * pop.risks.x[i]
+  rf = RiskFunctions{SI}(perf_constant, susceptibility, perf_distance_pair, perf_one)
+  rp = RiskParameters{SI}([0.1], [2.0], Float64[], Float64[])
+  rates(pop) = Simulation(pop, [State_I, State_S], rf, rp).transmission_rates.internal
+  @test rates(columns) == rates(frame)
+  @test_throws ArgumentError Population([1.0, 2.0])
+end

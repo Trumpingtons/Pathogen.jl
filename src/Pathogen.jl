@@ -13,7 +13,8 @@ module Pathogen
         LinearAlgebra,
         OnlineStats,
         PhyloModels,
-        Random
+        Random,
+        Tables
 
   # Methods for functions not in Base
   import StatsBase.mean,

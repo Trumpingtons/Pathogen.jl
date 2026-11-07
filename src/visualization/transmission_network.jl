@@ -1,6 +1,6 @@
 function _transmission_pathway(pop::Population,
                                i::Int64, j::Int64)
-  return pop.risks[[i; j], :x], pop.risks[[i; j], :y]
+  return _risk_column(pop, :x)[[i; j]], _risk_column(pop, :y)[[i; j]]
 end
 
 @recipe function f(tn::TransmissionNetwork,
@@ -15,8 +15,8 @@ end
   xguide --> ""
   yguide --> ""
   legend --> :none
-  xlims --> extrema(pop.risks[!, :x]) .+ (sum(extrema(pop.risks[!, :x]).*(-1,1)) .* (-0.05, 0.05))
-  ylims --> extrema(pop.risks[!, :y]) .+ (sum(extrema(pop.risks[!, :y]).*(-1,1)) .* (-0.05, 0.05))
+  xlims --> extrema(_risk_column(pop, :x)) .+ (sum(extrema(_risk_column(pop, :x)).*(-1,1)) .* (-0.05, 0.05))
+  ylims --> extrema(_risk_column(pop, :y)) .+ (sum(extrema(_risk_column(pop, :y)).*(-1,1)) .* (-0.05, 0.05))
   aspect_ratio := :equal
   linecolor --> :black
   axis --> nothing
@@ -68,8 +68,8 @@ end
   xguide --> ""
   yguide --> ""
   legend --> :none
-  xlims --> extrema(pop.risks[!, :x]) .+ (sum(extrema(pop.risks[!, :x]).*(-1,1)) .* (-0.05, 0.05))
-  ylims --> extrema(pop.risks[!, :y]) .+ (sum(extrema(pop.risks[!, :y]).*(-1,1)) .* (-0.05, 0.05))
+  xlims --> extrema(_risk_column(pop, :x)) .+ (sum(extrema(_risk_column(pop, :x)).*(-1,1)) .* (-0.05, 0.05))
+  ylims --> extrema(_risk_column(pop, :y)) .+ (sum(extrema(_risk_column(pop, :y)).*(-1,1)) .* (-0.05, 0.05))
   aspect_ratio := :equal
   axis --> nothing
   titlefontcolor --> :black

@@ -1,8 +1,8 @@
 function _transmission_pathway_density(pop::Population,
                                        tn::TNDistribution,
                                        i::I, j::I) where {I <: Integer}
-  x = pop.risks[[i; j], :x]
-  y = pop.risks[[i; j], :y]
+  x = _risk_column(pop, :x)[[i; j]]
+  y = _risk_column(pop, :y)[[i; j]]
   dens = tn.internal[j, i]
   @debug "Transmission pathway density for individuals $i and $j" xy1 = (x[1], y[1]) xy2 = (x[2], y[2]) density = dens
   return x, y, dens
@@ -14,8 +14,8 @@ end
   xguide --> ""
   yguide --> ""
   legend --> :none
-  xlims --> extrema(pop.risks[!, :x]) .+ (sum(extrema(pop.risks[!, :x]).*(-1,1)) .* (-0.05, 0.05))
-  ylims --> extrema(pop.risks[!, :y]) .+ (sum(extrema(pop.risks[!, :y]).*(-1,1)) .* (-0.05, 0.05))
+  xlims --> extrema(_risk_column(pop, :x)) .+ (sum(extrema(_risk_column(pop, :x)).*(-1,1)) .* (-0.05, 0.05))
+  ylims --> extrema(_risk_column(pop, :y)) .+ (sum(extrema(_risk_column(pop, :y)).*(-1,1)) .* (-0.05, 0.05))
   aspect_ratio := :equal
   axis --> nothing
   framestyle --> :box
